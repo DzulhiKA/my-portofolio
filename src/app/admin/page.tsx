@@ -760,6 +760,18 @@ export default function AdminDashboardPage() {
                   </button>
                 </div>
 
+                {/* Company / Institution Logo */}
+                <ImageUpload
+                  label="Logo Perusahaan / Institusi"
+                  aspectRatio="square"
+                  value={exp.logo_url || ''}
+                  onChange={(url) => {
+                    const updated = [...experience];
+                    updated[idx].logo_url = url;
+                    setExperience(updated);
+                  }}
+                />
+
                 <div className={styles.grid2}>
                   <div className="form-group">
                     <label className="form-label">Perusahaan / Institusi</label>

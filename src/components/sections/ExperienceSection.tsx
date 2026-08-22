@@ -73,9 +73,28 @@ export default function ExperienceSection({ experiences }: ExperienceSectionProp
                   <div className={`timeline-dot ${isOngoing ? 'active' : ''}`} />
                   <div className={`card ${styles.expCard}`}>
                     <div className={styles.expHeader}>
-                      <div>
-                        <h3 className={styles.expRole}>{role}</h3>
-                        <h4 className={styles.expCompany}>{item.company}</h4>
+                      <div className={styles.expHeaderLeft}>
+                        {item.logo_url ? (
+                          <div className={styles.logoWrapper}>
+                            <img
+                              src={item.logo_url}
+                              alt={item.company}
+                              className={styles.companyLogo}
+                            />
+                          </div>
+                        ) : (
+                          <div className={styles.logoFallback}>
+                            {item.type === 'work' ? (
+                              <Briefcase size={20} className={styles.fallbackIcon} />
+                            ) : (
+                              <GraduationCap size={20} className={styles.fallbackIcon} />
+                            )}
+                          </div>
+                        )}
+                        <div>
+                          <h3 className={styles.expRole}>{role}</h3>
+                          <h4 className={styles.expCompany}>{item.company}</h4>
+                        </div>
                       </div>
                       <div className={styles.expDate}>
                         <Calendar size={13} />

@@ -7,6 +7,13 @@
 
 .expCard {
   padding: var(--space-lg);
+  transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.expCard:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-hover);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25), 0 0 20px var(--accent-glow);
 }
 
 .expHeader {
@@ -14,8 +21,55 @@
   justify-content: space-between;
   align-items: flex-start;
   flex-wrap: wrap;
-  gap: var(--space-sm);
+  gap: var(--space-md);
   margin-bottom: var(--space-md);
+}
+
+.expHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex: 1;
+  min-width: 200px;
+}
+
+.logoWrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+  padding: 4px;
+}
+
+.companyLogo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.logoFallback {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--accent-glow);
+  border: 1px solid var(--border-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--accent-primary);
+}
+
+.fallbackIcon {
+  color: var(--accent-primary);
 }
 
 .expRole {
@@ -39,12 +93,31 @@
   font-weight: 500;
   color: var(--text-tertiary);
   background: var(--bg-tertiary);
-  padding: 4px 10px;
+  padding: 5px 12px;
   border-radius: var(--radius-full);
+  border: 1px solid var(--border-secondary);
+  white-space: nowrap;
 }
 
 .expDesc {
   font-size: 0.9rem;
   color: var(--text-secondary);
   line-height: 1.6;
+  padding-left: calc(48px + var(--space-md));
+}
+
+@media (max-width: 640px) {
+  .expHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+  }
+
+  .expHeaderLeft {
+    width: 100%;
+  }
+
+  .expDesc {
+    padding-left: 0;
+  }
 }
