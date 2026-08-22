@@ -1,8 +1,9 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
-import { Upload, Image as ImageIcon, X, Loader2 } from 'lucide-react';
+import { Upload, X, Loader2, Crop, ImagePlus } from 'lucide-react';
 import styles from './ImageUpload.module.css';
+import ImageCropModal from './ImageCropModal';
 
 interface ImageUploadProps {
   value: string;
@@ -19,6 +20,8 @@ export default function ImageUpload({
 }: ImageUploadProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [isCropModalOpen, setIsCropModalOpen] = useState(false);
+  const [cropSrc, setCropSrc] = useState<string>('');
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -34,41 +37,31 @@ export default function ImageUpload({
 
     const reader = new FileReader();
     reader.onload = (event) => {
-      const img = new Image();
-      img.onload = () => {
-        // Compress image using Canvas
-        const canvas = document.createElement('canvas');
-        const maxDim = aspectRatio === 'square' ? 500 : 900;
-        let width = img.width;
-        let height = img.height;
-
-        if (width > height) {
-          if (width > maxDim) {
-            height = Math.round((height * maxDim) / width);
-            width = maxDim;
-          }
-        } else {
-          if (height > maxDim) {
-            width = Math.round((width * maxDim) / height);
-            height = maxDim;
-          }
-        }
-
-        canvas.width = width;
-        canvas.height = height;
-        const ctx = canvas.getContext('2d');
-        if (ctx) {
-          ctx.drawImage(img, 0, 0, width, height);
-          const compressedDataUrl = canvas.toDataURL('image/webp', 0.85);
-          onChange(compressedDataUrl);
-        } else {
-          onChange(event.target?.result as string);
-        }
-        setIsProcessing(false);
-      };
-      img.src = event.target?.result as string;
+      const dataUrl = event.target?.result as string;
+      setCropSrc(dataUrl);
+      setIsCropModalOpen(true);
+      setIsProcessing(false);
+    };
+    reader.onerror = () => {
+      alert('Gagal membaca file gambar');
+      setIsProcessing(false);
     };
     reader.readAsDataURL(file);
+  };
+
+  const handleCropComplete = (croppedDataUrl: string) => {
+    onChange(croppedDataUrl);
+    // Reset file input so same file can be re-selected if needed
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
+    }
+  };
+
+  const handleOpenCropForCurrentValue = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (!value) return;
+    setCropSrc(value);
+    setIsCropModalOpen(true);
   };
 
   const handleRemove = (e: React.MouseEvent) => {
@@ -77,6 +70,11 @@ export default function ImageUpload({
     if (fileInputRef.current) {
       fileInputRef.current.value = '';
     }
+  };
+
+  const handleTriggerSelect = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    fileInputRef.current?.click();
   };
 
   return (
@@ -93,13 +91,30 @@ export default function ImageUpload({
 
       <div
         className={`${styles.dropzone} ${aspectRatio === 'video' ? styles.videoAspect : styles.squareAspect}`}
-        onClick={() => fileInputRef.current?.click()}
+        onClick={value ? undefined : () => fileInputRef.current?.click()}
       >
         {value ? (
           <div className={styles.previewWrapper}>
             <img src={value} alt="Preview" className={styles.previewImage} />
             <div className={styles.overlay}>
-              <span className={styles.changeText}>Ganti Foto</span>
+              <div className={styles.overlayActions}>
+                <button
+                  type="button"
+                  className={styles.actionBtn}
+                  onClick={handleTriggerSelect}
+                  title="Ganti Foto"
+                >
+                  <ImagePlus size={14} /> Ganti
+                </button>
+                <button
+                  type="button"
+                  className={styles.actionBtn}
+                  onClick={handleOpenCropForCurrentValue}
+                  title="Sesuaikan / Potong Foto"
+                >
+                  <Crop size={14} /> Potong / Sesuaikan
+                </button>
+              </div>
               <button
                 type="button"
                 className={styles.removeBtn}
@@ -115,15 +130,15 @@ export default function ImageUpload({
             {isProcessing ? (
               <>
                 <Loader2 size={28} className={styles.spinning} />
-                <span>Memproses gambar...</span>
+                <span>Membaca gambar...</span>
               </>
             ) : (
               <>
                 <div className={styles.iconCircle}>
                   <Upload size={20} className={styles.uploadIcon} />
                 </div>
-                <span className={styles.uploadTitle}>Pilih Foto dari Komputer</span>
-                <span className={styles.uploadHint}>JPG, PNG, atau WebP (Klik untuk browse)</span>
+                <span className={styles.uploadTitle}>Pilih Foto & Sesuaikan</span>
+                <span className={styles.uploadHint}>Klik untuk pilih, potong & sesuaikan</span>
               </>
             )}
           </div>
@@ -131,15 +146,42 @@ export default function ImageUpload({
       </div>
 
       <div className={styles.orUrlSection}>
-        <span className={styles.orText}>atau masukkan URL online:</span>
-        <input
-          type="text"
-          className="form-input"
-          placeholder="https://images.unsplash.com/..."
-          value={value.startsWith('data:') ? '(Foto lokal terunggah)' : value}
-          onChange={(e) => onChange(e.target.value)}
-        />
+        <span className={styles.orText}>atau masukkan URL gambar online:</span>
+        <div style={{ display: 'flex', gap: '8px' }}>
+          <input
+            type="text"
+            className="form-input"
+            style={{ flex: 1 }}
+            placeholder="https://images.unsplash.com/..."
+            value={value.startsWith('data:') ? '(Foto lokal terunggah & disesuaikan)' : value}
+            onChange={(e) => onChange(e.target.value)}
+          />
+          {value && !value.startsWith('data:') && (
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              onClick={handleOpenCropForCurrentValue}
+              title="Potong foto dari URL ini"
+            >
+              <Crop size={14} /> Sesuaikan
+            </button>
+          )}
+        </div>
       </div>
+
+      {/* Image Crop and Adjustment Modal */}
+      <ImageCropModal
+        isOpen={isCropModalOpen}
+        imageSrc={cropSrc}
+        defaultAspect={aspectRatio}
+        onCropComplete={handleCropComplete}
+        onClose={() => {
+          setIsCropModalOpen(false);
+          if (fileInputRef.current) {
+            fileInputRef.current.value = '';
+          }
+        }}
+      />
     </div>
   );
 }

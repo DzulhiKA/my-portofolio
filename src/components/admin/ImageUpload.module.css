@@ -97,6 +97,37 @@
   opacity: 1;
 }
 
+.overlayActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.actionBtn {
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: rgba(15, 15, 25, 0.75);
+  backdrop-filter: blur(4px);
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.actionBtn:hover {
+  background: var(--accent-primary);
+  color: #000000;
+  border-color: var(--accent-primary);
+  transform: translateY(-1px);
+}
+
 .changeText {
   color: #ffffff;
   font-size: 0.85rem;
