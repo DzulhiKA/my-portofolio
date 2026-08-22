@@ -1,0 +1,48 @@
+.categoriesWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.categoryCard {
+  padding: var(--space-xl);
+}
+
+.categoryTitle {
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent-primary);
+  margin-bottom: var(--space-lg);
+}
+
+.skillsList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.skillItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.skillHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.skillName {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.skillLevel {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-tertiary);
+}

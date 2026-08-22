@@ -1,0 +1,135 @@
+import type { Profile, Project, Skill, Experience } from '@/types';
+
+// Placeholder data — used when Supabase is not yet configured.
+// Once Supabase is set up, data will be fetched from the database instead.
+
+export const placeholderProfile: Profile = {
+  id: '1',
+  name: 'John Doe',
+  title_id: 'Full Stack Developer',
+  title_en: 'Full Stack Developer',
+  bio_id: 'Saya adalah seorang Full Stack Developer dengan pengalaman lebih dari 3 tahun dalam membangun aplikasi web modern. Saya bersemangat dalam menciptakan pengalaman pengguna yang intuitif dan menulis kode yang bersih dan scalable. Saat ini saya fokus pada teknologi React, Next.js, dan Node.js.',
+  bio_en: "I'm a Full Stack Developer with 3+ years of experience building modern web applications. I'm passionate about creating intuitive user experiences and writing clean, scalable code. Currently focused on React, Next.js, and Node.js technologies.",
+  avatar_url: '',
+  email: 'john@example.com',
+  github_url: 'https://github.com',
+  linkedin_url: 'https://linkedin.com',
+  cv_url: '#',
+  updated_at: new Date().toISOString(),
+};
+
+export const placeholderProjects: Project[] = [
+  {
+    id: '1',
+    title: 'E-Commerce Platform',
+    description_id: 'Platform e-commerce full-stack dengan fitur keranjang belanja, pembayaran, dan dashboard admin. Dibangun dengan Next.js, Prisma, dan PostgreSQL.',
+    description_en: 'Full-stack e-commerce platform with shopping cart, payment processing, and admin dashboard. Built with Next.js, Prisma, and PostgreSQL.',
+    cover_url: '',
+    tech_stack: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'Stripe'],
+    demo_url: 'https://example.com',
+    repo_url: 'https://github.com',
+    is_featured: true,
+    order_index: 0,
+    created_at: new Date().toISOString(),
+  },
+  {
+    id: '2',
+    title: 'Task Management App',
+    description_id: 'Aplikasi manajemen tugas real-time dengan fitur drag-and-drop, kolaborasi tim, dan notifikasi. Menggunakan React dan Firebase.',
+    description_en: 'Real-time task management application with drag-and-drop, team collaboration, and notifications. Built with React and Firebase.',
+    cover_url: '',
+    tech_stack: ['React', 'Firebase', 'Tailwind CSS', 'DnD Kit'],
+    demo_url: 'https://example.com',
+    repo_url: 'https://github.com',
+    is_featured: true,
+    order_index: 1,
+    created_at: new Date().toISOString(),
+  },
+  {
+    id: '3',
+    title: 'AI Chat Application',
+    description_id: 'Aplikasi chat berbasis AI dengan integrasi OpenAI GPT, riwayat percakapan, dan antarmuka yang responsif.',
+    description_en: 'AI-powered chat application with OpenAI GPT integration, conversation history, and responsive interface.',
+    cover_url: '',
+    tech_stack: ['Next.js', 'OpenAI API', 'Supabase', 'Vercel AI SDK'],
+    demo_url: 'https://example.com',
+    repo_url: 'https://github.com',
+    is_featured: false,
+    order_index: 2,
+    created_at: new Date().toISOString(),
+  },
+  {
+    id: '4',
+    title: 'Portfolio Website',
+    description_id: 'Website portofolio personal dengan CMS admin, multi-bahasa, dark mode, dan animasi modern.',
+    description_en: 'Personal portfolio website with admin CMS, multi-language support, dark mode, and modern animations.',
+    cover_url: '',
+    tech_stack: ['Next.js', 'TypeScript', 'Supabase', 'Framer Motion'],
+    demo_url: 'https://example.com',
+    repo_url: 'https://github.com',
+    is_featured: false,
+    order_index: 3,
+    created_at: new Date().toISOString(),
+  },
+];
+
+export const placeholderSkills: Skill[] = [
+  // Frontend
+  { id: '1', category_id: 'Frontend', category_en: 'Frontend', name: 'React', level: 90, icon: 'code', order_index: 0 },
+  { id: '2', category_id: 'Frontend', category_en: 'Frontend', name: 'Next.js', level: 85, icon: 'code', order_index: 1 },
+  { id: '3', category_id: 'Frontend', category_en: 'Frontend', name: 'TypeScript', level: 85, icon: 'code', order_index: 2 },
+  { id: '4', category_id: 'Frontend', category_en: 'Frontend', name: 'HTML/CSS', level: 95, icon: 'code', order_index: 3 },
+  { id: '5', category_id: 'Frontend', category_en: 'Frontend', name: 'Tailwind CSS', level: 88, icon: 'code', order_index: 4 },
+  // Backend
+  { id: '6', category_id: 'Backend', category_en: 'Backend', name: 'Node.js', level: 82, icon: 'server', order_index: 0 },
+  { id: '7', category_id: 'Backend', category_en: 'Backend', name: 'Express.js', level: 80, icon: 'server', order_index: 1 },
+  { id: '8', category_id: 'Backend', category_en: 'Backend', name: 'Python', level: 75, icon: 'server', order_index: 2 },
+  { id: '9', category_id: 'Backend', category_en: 'Backend', name: 'PostgreSQL', level: 78, icon: 'database', order_index: 3 },
+  // Tools & Others
+  { id: '10', category_id: 'Tools & Lainnya', category_en: 'Tools & Others', name: 'Git', level: 88, icon: 'git-branch', order_index: 0 },
+  { id: '11', category_id: 'Tools & Lainnya', category_en: 'Tools & Others', name: 'Docker', level: 70, icon: 'container', order_index: 1 },
+  { id: '12', category_id: 'Tools & Lainnya', category_en: 'Tools & Others', name: 'Figma', level: 72, icon: 'figma', order_index: 2 },
+  { id: '13', category_id: 'Tools & Lainnya', category_en: 'Tools & Others', name: 'Vercel', level: 85, icon: 'cloud', order_index: 3 },
+];
+
+export const placeholderExperience: Experience[] = [
+  {
+    id: '1',
+    company: 'Tech Startup Inc.',
+    role_id: 'Senior Frontend Developer',
+    role_en: 'Senior Frontend Developer',
+    description_id: 'Memimpin pengembangan frontend untuk platform SaaS. Mengelola tim 4 developer dan mengimplementasikan arsitektur micro-frontend.',
+    description_en: 'Led frontend development for a SaaS platform. Managed a team of 4 developers and implemented micro-frontend architecture.',
+    start_date: '2023-01-01',
+    end_date: null,
+    type: 'work',
+    logo_url: '',
+    order_index: 0,
+  },
+  {
+    id: '2',
+    company: 'Digital Agency Co.',
+    role_id: 'Full Stack Developer',
+    role_en: 'Full Stack Developer',
+    description_id: 'Mengembangkan 10+ website dan aplikasi web untuk klien. Menggunakan React, Node.js, dan berbagai database.',
+    description_en: 'Developed 10+ websites and web applications for clients. Used React, Node.js, and various databases.',
+    start_date: '2021-06-01',
+    end_date: '2022-12-31',
+    type: 'work',
+    logo_url: '',
+    order_index: 1,
+  },
+  {
+    id: '3',
+    company: 'Universitas Teknologi',
+    role_id: 'Sarjana Teknik Informatika',
+    role_en: 'Bachelor of Computer Science',
+    description_id: 'Lulus dengan IPK 3.8. Fokus pada pengembangan web dan kecerdasan buatan. Aktif dalam organisasi coding club.',
+    description_en: 'Graduated with 3.8 GPA. Focused on web development and artificial intelligence. Active in coding club organization.',
+    start_date: '2017-09-01',
+    end_date: '2021-06-01',
+    type: 'education',
+    logo_url: '',
+    order_index: 2,
+  },
+];
